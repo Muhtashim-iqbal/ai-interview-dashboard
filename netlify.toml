@@ -1,0 +1,10 @@
+[build]
+  # This tells Netlify where to find your serverless function files.
+  functions = "netlify/functions" 
+
+# This rewrite rule ensures calls from your frontend (e.g., /api/feedback) 
+# correctly hit the function located internally (/.netlify/functions/feedback).
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
